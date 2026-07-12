@@ -1,0 +1,76 @@
+# Dependencies
+/node_modules/
+/.pnpm-store/
+/.yarn/cache/
+/.yarn/install-state.gz
+
+# Angular and build output
+/.angular/
+/dist/
+/out-tsc/
+/tmp/
+/bazel-out/
+
+# Test and browser artifacts
+/coverage/
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/storage-state.json
+/__screenshots__/
+
+# Tool caches
+/.cache/
+/.eslintcache
+/.sass-cache/
+/.stylelintcache
+/typings/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Visual Studio Code: share only project configuration
+/.vscode/*
+!/.vscode/settings.json
+!/.vscode/tasks.json
+!/.vscode/launch.json
+!/.vscode/extensions.json
+/.history/
+*.code-workspace
+
+# JetBrains and other editors
+/.idea/
+/.fleet/
+/.c9/
+/.settings/
+.project
+.classpath
+*.launch
+*.sublime-workspace
+*~
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Miscellaneous local artifacts
+/connect.lock
+/libpeerconnection.log
+/testem.log

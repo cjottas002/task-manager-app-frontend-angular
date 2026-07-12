@@ -1,0 +1,31 @@
+name: task-manager-frontend
+
+services:
+  web:
+    container_name: task-manager-app-angular-frontend
+    image: ${FRONTEND_IMAGE:-task-manager-app-angular-frontend:local}
+    build:
+      context: .
+    ports:
+      - '${FRONTEND_PORT:-4200}:8080'
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777,uid=101,gid=101
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    restart: unless-stopped
+    stop_grace_period: 15s
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+networks:
+  default:
+    name: task-manager-frontend-network
